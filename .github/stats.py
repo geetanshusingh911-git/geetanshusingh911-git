@@ -57,14 +57,21 @@ for i, (label,value) in enumerate(metrics):
 weeks = user("contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount } } } }")["contributionsCollection"]["contributionCalendar"]["weeks"][-52:]
 values = [sum(day["contributionCount"] for day in week["contributionDays"]) for week in weeks]
 svg += '<text x="28" y="111" font-size="15" fill="#adc3d5">WEEKLY ACTIVITY</text><text x="28" y="135" font-size="14" fill="#57ffe1">52 WEEKS</text>'
+svg += """<style>@media(prefers-reduced-motion:no-preference){.tower{animation:rise 1s ease-out backwards;transform-box:fill-box;transform-origin:bottom}}@keyframes rise{from{transform:scaleY(.05)}}</style>
+<defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#040d22" stop-opacity=".66"/></linearGradient>
+<pattern id="floor" width="15" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h15" stroke="#060a12" stroke-width="1.6"/></pattern></defs>"""
 for i, count in enumerate(values):
-    height = round(count * 46 / max(1,max(values)))
-    x = 196+i*14
-    svg += f'<rect x="{x}" y="92" width="9" height="46" fill="#142133"/>'
-    if height:
-        svg += f'<rect x="{x}" y="{138-height}" width="9" height="{height}" fill="{colors[i//13]}"/>'
+    x = 183+i*14.5
+    h = max(2, round(45*count/max(1,max(values))))
+    c = colors[i//13]
+    svg += f'<g transform="translate({x} 140)"><title>Week {i+1} of 52: {count} contributions</title>'
+    svg += '<path d="M0 0h10l4-3H4Z" fill="#34465f"/>'
+    if count:
+        svg += f'<g class="tower" style="animation-delay:{i*.012:.3f}s"><path d="M0 0v-{h}h10v{h}Z" fill="{c}"/><rect width="10" height="{h}" y="-{h}" fill="url(#glass)"/><rect width="10" height="{h}" y="-{h}" fill="url(#floor)"/>'
+        svg += f'<path d="M10 0l4-3v-{h}l-4 3Z" fill="{c}" opacity=".5"/><path d="M0 -{h}h10l4-3H4Z" fill="{c}" stroke="#fff" stroke-width=".45"/></g>'
+    svg += '</g>'
 top = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:3]
 languages = "   /   ".join(f"{escape(name)} ({num})" for name,num in top)
 svg += f'<text x="480" y="165" text-anchor="middle" fill="#b9c9da" font-size="16">{languages}</text>'
-Path("pulse.svg").write_text(svg + "</svg>", encoding="utf8")
+Path("towers.svg").write_text(svg + "</svg>", encoding="utf8")
 print(metrics,top)
