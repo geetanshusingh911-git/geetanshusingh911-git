@@ -45,26 +45,26 @@ fields = ' '.join(f'y{y}: contributionsCollection(from:"{y}-01-01T00:00:00Z",to:
 contributions = sum(v["contributionCalendar"]["totalContributions"] for v in user(fields).values()) if years else 0
 
 svg = Path(".github/header.txt").read_text()
-colors = ["#97caff", "#649aff", "#a4b8d8", "#97caff"]
+
+colors = ["#57ffe1","#a8ccff","#b19aff","#75e6ff"]
 metrics = [("COMMITS", commits), ("STARS", stars), ("CONTRIBUTIONS", contributions), ("REPOS", total)]
-icons = ["M0 0h8m14 0h8M22 0a7 7 0 1 1-14 0a7 7 0 1 1 14 0", "M15-14l4 9 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1Z","M0 0h7l5-12 6 24 5-12h8","M2-12h24v24H2ZM8-12v24M13-6h8"]
-for i, (label, value) in enumerate(metrics):
-    x = 26 + i * 240
-    color = colors[i]
-    svg += f'<path transform="translate({x} 45)" d="{icons[i]}" fill="none" stroke="{color}" stroke-width="2.5"/>'
-    svg += f'<text x="{x+48}" y="47" font-size="34" font-weight="500" fill="#eff6fa">{value:,}</text>'
-    svg += f'<text x="{x+48}" y="71" font-size="17" letter-spacing="1" fill="{color}">{label}</text>'
+for i, (label,value) in enumerate(metrics):
+    x = 120+i*240
+    svg += f'<text x="{x}" y="46" font-size="36" text-anchor="middle" fill="#f0fcff">{value:,}</text>'
+    svg += f'<text x="{x}" y="71" font-size="16" letter-spacing="1" text-anchor="middle" fill="{colors[i]}">{label}</text>'
     if i:
-        svg += f'<path d="M{x-26} 22v48" stroke="#263344"/>'
-svg += '<path d="M24 90H936" stroke="#263344"/>'
+        svg += f'<path d="M{x-120} 24v42" stroke="#23334a"/>'
+weeks = user("contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount } } } }")["contributionsCollection"]["contributionCalendar"]["weeks"][-52:]
+values = [sum(day["contributionCount"] for day in week["contributionDays"]) for week in weeks]
+svg += '<text x="28" y="111" font-size="15" fill="#adc3d5">WEEKLY ACTIVITY</text><text x="28" y="135" font-size="14" fill="#57ffe1">52 WEEKS</text>'
+for i, count in enumerate(values):
+    height = round(count * 46 / max(1,max(values)))
+    x = 196+i*14
+    svg += f'<rect x="{x}" y="92" width="9" height="46" fill="#142133"/>'
+    if height:
+        svg += f'<rect x="{x}" y="{138-height}" width="9" height="{height}" fill="{colors[i//13]}"/>'
 top = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:3]
-for i, (name, count) in enumerate(top):
-    x = 26 + i * 316
-    color = colors[i]
-    width = max(1, round(278 * count / top[0][1]))
-    size = min(18, 340 // len(name))
-    svg += f'<text x="{x}" y="119" font-size="{size}" fill="#eff6fa">{escape(name)}</text>'
-    svg += f'<text x="{x+278}" text-anchor="end" y="119" font-size="18" fill="{color}">{count:02}</text>'
-    svg += f'<path d="M{x} 136h278" stroke="#223146" stroke-width="3"/><path d="M{x} 136h{width}" stroke="{color}" stroke-width="3" class="bar"/>'
-Path("metrics.svg").write_text(svg + "</svg>\n", encoding="utf-8")
-print(metrics, top)
+languages = "   /   ".join(f"{escape(name)} ({num})" for name,num in top)
+svg += f'<text x="480" y="165" text-anchor="middle" fill="#b9c9da" font-size="16">{languages}</text>'
+Path("pulse.svg").write_text(svg + "</svg>", encoding="utf8")
+print(metrics,top)
