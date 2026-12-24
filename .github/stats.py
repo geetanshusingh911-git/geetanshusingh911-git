@@ -45,18 +45,18 @@ fields = ' '.join(f'y{y}: contributionsCollection(from:"{y}-01-01T00:00:00Z",to:
 contributions = sum(v["contributionCalendar"]["totalContributions"] for v in user(fields).values()) if years else 0
 
 svg = Path(".github/header.txt").read_text()
-colors = ["#6bf2d0", "#ff9368", "#b9a3ff", "#6bf2d0"]
+colors = ["#97caff", "#649aff", "#a4b8d8", "#97caff"]
 metrics = [("COMMITS", commits), ("STARS", stars), ("CONTRIBUTIONS", contributions), ("REPOS", total)]
 icons = ["M0 0h8m14 0h8M22 0a7 7 0 1 1-14 0a7 7 0 1 1 14 0", "M15-14l4 9 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1Z","M0 0h7l5-12 6 24 5-12h8","M2-12h24v24H2ZM8-12v24M13-6h8"]
 for i, (label, value) in enumerate(metrics):
     x = 26 + i * 240
     color = colors[i]
     svg += f'<path transform="translate({x} 45)" d="{icons[i]}" fill="none" stroke="{color}" stroke-width="2.5"/>'
-    svg += f'<text x="{x+48}" y="47" font-size="34" font-weight="700" fill="#eff6fa">{value:,}</text>'
+    svg += f'<text x="{x+48}" y="47" font-size="34" font-weight="500" fill="#eff6fa">{value:,}</text>'
     svg += f'<text x="{x+48}" y="71" font-size="17" letter-spacing="1" fill="{color}">{label}</text>'
     if i:
-        svg += f'<path d="M{x-26} 22v48" stroke="#345465"/>'
-svg += '<path d="M24 90H936" stroke="#345465"/>'
+        svg += f'<path d="M{x-26} 22v48" stroke="#263344"/>'
+svg += '<path d="M24 90H936" stroke="#263344"/>'
 top = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:3]
 for i, (name, count) in enumerate(top):
     x = 26 + i * 316
@@ -65,6 +65,6 @@ for i, (name, count) in enumerate(top):
     size = min(18, 340 // len(name))
     svg += f'<text x="{x}" y="119" font-size="{size}" fill="#eff6fa">{escape(name)}</text>'
     svg += f'<text x="{x+278}" text-anchor="end" y="119" font-size="18" fill="{color}">{count:02}</text>'
-    svg += f'<path d="M{x} 136h278" stroke="#223146" stroke-width="6"/><path d="M{x} 136h{width}" stroke="{color}" stroke-width="6" class="bar"/>'
-Path("activity.svg").write_text(svg + "</svg>\n", encoding="utf-8")
+    svg += f'<path d="M{x} 136h278" stroke="#223146" stroke-width="3"/><path d="M{x} 136h{width}" stroke="{color}" stroke-width="3" class="bar"/>'
+Path("metrics.svg").write_text(svg + "</svg>\n", encoding="utf-8")
 print(metrics, top)
