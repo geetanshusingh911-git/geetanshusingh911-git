@@ -1,4 +1,4 @@
-<img src="signal.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
+<img src="horizon.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
 
 <img src="towers.svg" width="100%" alt="Weekly contributions, public commits, stars, lifetime contributions, and original public repos by language excluding this profile">
 
