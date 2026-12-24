@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="103" viewBox="0 0 960 103" font-family="Consolas,monospace"><title>Original public repositories by primary language</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="158" viewBox="0 0 960 158" font-family="Consolas,monospace"><title>GitHub activity and top languages</title>
 <style>@media(prefers-reduced-motion:no-preference){
 .g{animation:lift 8s ease-in-out infinite both}.spin{animation:orbit 16s linear infinite;transform-origin:774px 128px}.flow{stroke-dasharray:6 7;animation:dash 1s linear infinite}.beat{animation:blink 2s ease-in-out infinite alternate}.bar{animation:grow 7s ease-in-out infinite;transform-box:fill-box;transform-origin:left}
 }@keyframes lift{0%,80%,100%{opacity:1;transform:none}90%{opacity:.66;transform:translateY(-12px)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes dash{to{stroke-dashoffset:-26}}@keyframes blink{to{opacity:.25}}@keyframes grow{80%{opacity:1}90%{opacity:.6}}</style>

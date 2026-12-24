@@ -4,5 +4,4 @@
 
 <a href="https://github.com/geetanshusingh911-git/Deal-Intelligence-Agent"><img width="49%" src="project2.svg" alt="Deal Intelligence Agent — Turn sales calls into a briefing on objections and promises to follow up."></a> <a href="https://github.com/geetanshusingh911-git/Raspberry_pi_Intrusion_Alert_Sys"><img width="49%" src="project3.svg" alt="Motion Alert — Detect motion on a webcam and trigger an alarm on a virtual Raspberry Pi."></a>
 
-<img src="languages.svg" width="100%" alt="Top primary languages across public non-fork repositories, excluding this profile">
-
+<img src="languages.svg" width="100%" alt="Public commits, stars, lifetime contributions, and original public repos by language excluding this profile">
