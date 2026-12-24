@@ -1,4 +1,4 @@
-<img src="orbit-scan.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
+<img src="orbit-decode.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
 
 <a href="https://github.com/geetanshusingh911-git/FirstRun"><img width="49%" src="project0.svg" alt="FirstRun Lab — Compare setup guides and see which one gets more developers to a first run."></a> <a href="https://github.com/geetanshusingh911-git/Docket."><img width="49%" src="project1.svg" alt="Docket — Punch tasks off a digital ticket and track progress across the week."></a>
 
