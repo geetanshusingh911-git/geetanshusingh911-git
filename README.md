@@ -1,7 +1,7 @@
-<img src="orbit.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
+<img src="orbit-scan.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
 
 <a href="https://github.com/geetanshusingh911-git/FirstRun"><img width="49%" src="project0.svg" alt="FirstRun Lab — Compare setup guides and see which one gets more developers to a first run."></a> <a href="https://github.com/geetanshusingh911-git/Docket."><img width="49%" src="project1.svg" alt="Docket — Punch tasks off a digital ticket and track progress across the week."></a>
 
 <a href="https://github.com/geetanshusingh911-git/Deal-Intelligence-Agent"><img width="49%" src="project2.svg" alt="Deal Intelligence Agent — Turn sales calls into a briefing on objections and promises to follow up."></a> <a href="https://github.com/geetanshusingh911-git/Raspberry_pi_Intrusion_Alert_Sys"><img width="49%" src="project3.svg" alt="Motion Alert — Detect motion on a webcam and trigger an alarm on a virtual Raspberry Pi."></a>
 
-<img src="languages.svg" width="100%" alt="Public commits, stars, lifetime contributions, and original public repos by language excluding this profile">
+<img src="activity.svg" width="100%" alt="Public commits, stars, lifetime contributions, and original public repos by language excluding this profile">

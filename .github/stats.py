@@ -66,5 +66,5 @@ for i, (name, count) in enumerate(top):
     svg += f'<text x="{x}" y="119" font-size="{size}" fill="#eff6fa">{escape(name)}</text>'
     svg += f'<text x="{x+278}" text-anchor="end" y="119" font-size="18" fill="{color}">{count:02}</text>'
     svg += f'<path d="M{x} 136h278" stroke="#223146" stroke-width="6"/><path d="M{x} 136h{width}" stroke="{color}" stroke-width="6" class="bar"/>'
-Path("languages.svg").write_text(svg + "</svg>\n", encoding="utf-8")
+Path("activity.svg").write_text(svg + "</svg>\n", encoding="utf-8")
 print(metrics, top)
