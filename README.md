@@ -1,7 +1,7 @@
-<img src="wordmark.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
+<img src="signal.svg" width="100%" alt="Geetanshu Singh — Developer tools, web apps and AI agents. TypeScript, Python, React.">
 
-<img src="pulse.svg" width="100%" alt="Weekly contributions, public commits, stars, lifetime contributions, and original public repos by language excluding this profile">
+<img src="towers.svg" width="100%" alt="Weekly contributions, public commits, stars, lifetime contributions, and original public repos by language excluding this profile">
 
-<a href="https://github.com/geetanshusingh911-git/FirstRun"><img width="49%" src="work-0.svg" alt="FirstRun Lab — Compare setup guides and see which one gets more developers to a first run."></a> <a href="https://github.com/geetanshusingh911-git/Docket."><img width="49%" src="work-1.svg" alt="Docket — Punch tasks off a digital ticket and track progress across the week."></a>
+<a href="https://github.com/geetanshusingh911-git/FirstRun"><img width="49%" src="project-v2-0.svg" alt="FirstRun Lab — Compare setup guides and see which one gets more developers to a first run."></a> <a href="https://github.com/geetanshusingh911-git/Docket."><img width="49%" src="project-v2-1.svg" alt="Docket — Punch tasks off a digital ticket and track progress across the week."></a>
 
-<a href="https://github.com/geetanshusingh911-git/Deal-Intelligence-Agent"><img width="49%" src="work-2.svg" alt="Deal Intelligence Agent — Turn sales calls into a briefing on objections and promises to follow up."></a> <a href="https://github.com/geetanshusingh911-git/Raspberry_pi_Intrusion_Alert_Sys"><img width="49%" src="work-3.svg" alt="Motion Alert — Detect motion on a webcam and trigger an alarm on a virtual Raspberry Pi."></a>
+<a href="https://github.com/geetanshusingh911-git/Deal-Intelligence-Agent"><img width="49%" src="project-v2-2.svg" alt="Deal Intelligence Agent — Turn sales calls into a briefing on objections and promises to follow up."></a> <a href="https://github.com/geetanshusingh911-git/Raspberry_pi_Intrusion_Alert_Sys"><img width="49%" src="project-v2-3.svg" alt="Motion Alert — Detect motion on a webcam and trigger an alarm on a virtual Raspberry Pi."></a>
